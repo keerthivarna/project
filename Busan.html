@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Busan</title>
+
+<style>
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f4f0ff;
+    margin:0;
+    color:#333;
+}
+
+/* HERO */
+.hero{
+    background:url("https://cdn.pixabay.com/photo/2023/04/22/07/36/night-view-7943221_1280.jpg") no-repeat center center/cover;
+    height:60vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    position:relative;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    top:0; left:0; right:0; bottom:0;
+    background:rgba(0,0,0,0.6);
+}
+
+.hero-content{
+    position:relative;
+    z-index:1;
+}
+
+.hero h1{
+    font-size:50px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+/* SECTION */
+section{
+    padding:60px 10%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:32px;
+    margin-bottom:40px;
+    color:#6a5acd;
+}
+
+/* CARDS */
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+}
+
+.card{
+    background:white;
+    width:250px;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 10px 20px rgba(0,0,0,0.1);
+    transition:0.3s;
+    text-align:center;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content h3{
+    margin-bottom:10px;
+    color:#6a5acd;
+}
+
+.card-content p{
+    font-size:14px;
+}
+
+/* MAP */
+.map-section{
+    text-align:center;
+    padding:70px 10%;
+}
+
+.map-container{
+    max-width:900px;
+    margin:auto;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    margin-bottom:20px;
+}
+
+.btn{
+    display:inline-block;
+    padding:12px 30px;
+    background:#ffcc70;
+    color:#333;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:600;
+}
+
+footer{
+    background:#6a5acd;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* MODAL */
+.modal-overlay{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    justify-content:center;
+    align-items:center;
+    z-index:100;
+}
+
+.modal-card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    width:350px;
+    position:relative;
+}
+
+.modal-card h3{
+    color:#6a5acd;
+}
+
+.close-btn{
+    position:absolute;
+    top:10px;
+    right:10px;
+    border:none;
+    background:#ffcc70;
+    padding:5px 10px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.map-section{
+    padding:50px 20px;
+    text-align:center;
+    background:#f4f7fb;
+}
+
+.section-title{
+    font-size:28px;
+    margin-bottom:25px;
+}
+
+/* CARD STYLE */
+.map-container{
+    max-width:900px;
+    margin:auto;
+    background:#ffffff;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* MAP */
+.map-container iframe{
+    border-radius:10px;
+}
+
+/* BUTTON */
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 25px;
+    background:#2c3e50;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#1a252f;
+}
+
+.currency-converter{
+margin-top:12px;
+padding:12px;
+background:#f8f7ff;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+.currency-converter label{
+display:block;
+font-weight:600;
+margin-bottom:6px;
+color:#5b3ebc;
+}
+
+.currency-converter select{
+width:100%;
+padding:8px 10px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:14px;
+outline:none;
+cursor:pointer;
+}
+
+.currency-converter select:hover{
+border-color:#8e7cff;
+}
+
+.converted-price{
+margin-top:10px;
+font-weight:600;
+color:#5b3ebc;
+font-size:16px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+<div class="hero-content">
+<h1>Busan</h1>
+<p>Explore South Korea's Vibrant Coastal City</p>
+</div>
+</div>
+
+<!-- FAMOUS PLACES -->
+<section>
+<h2 class="section-title">Famous Places</h2>
+
+<div class="cards">
+
+<div class="card" onclick="openModal('Haeundae Beach','Popular beach in Busan, ideal for summer activities and city views.','Open 24 Hours','Best in Summer','Free')">
+<img src="https://cdn.pixabay.com/photo/2023/10/27/01/29/haeundae-beach-8343841_1280.jpg">
+<div class="card-content">
+<h3>Haeundae Beach</h3>
+<p>Popular beach in Busan, ideal for summer activities and city views.</p>
+</div>
+</div>
+
+<div class="card" onclick="openModal('Gamcheon Culture Village','Colorful streets and artistic murals perfect for photography.','9 AM - 6 PM','All Year','Free')">
+<img src="https://cdn.pixabay.com/photo/2018/06/15/12/47/busan-3476918_1280.jpg">
+<div class="card-content">
+<h3>Gamcheon Culture Village</h3>
+<p>Colorful streets and artistic murals perfect for photography.</p>
+</div>
+</div>
+
+<div class="card" onclick="openModal('Jagalchi Fish Market','Fresh seafood and lively market experience.','5 AM - 10 PM','All Year','Free Entry')">
+<img src="https://cdn.pixabay.com/photo/2024/04/20/09/47/dried-8708208_1280.jpg">
+<div class="card-content">
+<h3>Jagalchi Fish Market</h3>
+<p>Fresh seafood and lively market experience.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- FOOD -->
+<section>
+<h2 class="section-title">Famous Food</h2>
+
+<div class="cards">
+
+<div class="card" onclick="openModal('Milmyeon','Cold wheat noodles – a special Busan dish loved by locals.','Restaurant hours vary','All Year','₩6000')">
+<img src="https://cdn.pixabay.com/photo/2017/09/10/14/23/jjolmyeon-2735716_1280.jpg">
+<div class="card-content">
+<h3>Milmyeon</h3>
+<p>Cold wheat noodles – a special Busan dish loved by locals.</p>
+</div>
+</div>
+
+<div class="card" onclick="openModal('Dwaeji Gukbap','Traditional pork rice soup for a comforting meal.','8 AM - 9 PM','All Year','₩8000')">
+<img src="https://cdn.pixabay.com/photo/2016/08/20/13/06/toppokki-1607479_1280.jpg">
+<div class="card-content">
+<h3>Dwaeji Gukbap</h3>
+<p>Traditional pork rice soup for a comforting meal.</p>
+</div>
+</div>
+
+<div class="card" onclick="openModal('Ssiat Hotteok','Sweet Korean pancakes filled with seeds and nuts.','Street food hours','Winter Special','₩3000')">
+<img src="https://cdn.pixabay.com/photo/2014/10/29/08/37/seeds-hotteok-507690_1280.jpg">
+<div class="card-content">
+<h3>Ssiat Hotteok</h3>
+<p>Sweet Korean pancakes filled with seeds and nuts.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- LOCATION MAP -->
+<section>
+
+<h2 class="section-title">Busan Location Map</h2>
+
+<div class="map-container">
+<iframe src="https://www.google.com/maps?q=Busan+South+Korea&output=embed"
+width="100%" height="450" style="border:0;" loading="lazy"></iframe>
+</div>
+
+<div class="map-btn">
+<a class="btn" target="_blank"href="https://www.google.com/maps/dir/?api=1&destination=Busan+South+Korea">
+Get Directions
+</a>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Korea Travel Guide</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+<div class="modal-card">
+<button class="close-btn" onclick="closeModal()">Close</button>
+
+<h3 id="modalTitle"></h3>
+<p id="modalDesc"></p>
+<p><b>Opening Hours:</b> <span id="modalHours"></span></p>
+
+<p><b>Season:</b> <span id="modalSeason"></span></p>
+
+<p><b>Travel Cost:</b> <span id="modalCost"></span></p>
+
+<label>Convert Currency</label>
+<select id="currencySelect" onchange="convertCurrency()">
+<option value="KRW">KRW</option>
+<option value="INR">Indian Rupee ₹</option>
+<option value="USD">US Dollar $</option>
+<option value="EUR">Euro €</option>
+<option value="GBP">British Pound £</option>
+</select>
+
+</div>
+</div>
+
+<script>
+
+function openModal(title,desc,hours,season,cost){
+document.getElementById("modalTitle").innerText=title;
+document.getElementById("modalDesc").innerText=desc;
+document.getElementById("modalHours").innerText=hours;
+document.getElementById("modalSeason").innerText=season;
+document.getElementById("modalCost").innerText=cost;
+
+document.getElementById("modal").style.display="flex";
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+</script>
+
+</body>
+</html>

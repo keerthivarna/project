@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jeju Island Travel Guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins', sans-serif;
+}
+
+body{
+background:#f2eeff;
+color:#333;
+}
+
+/* HERO */
+header{
+height:60vh;
+background:linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+url("https://cdn.pixabay.com/photo/2016/09/23/11/19/jeju-island-1689376_1280.jpg");
+background-size:cover;
+background-position:center;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+}
+
+header h1{
+font-size:50px;
+margin-bottom:10px;
+}
+
+header p{
+font-size:20px;
+}
+
+section{
+padding:50px 10%;
+}
+
+section h2{
+text-align:center;
+color:#8e7cff;
+margin-bottom:40px;
+font-size:28px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+overflow:hidden;
+text-align:center;
+cursor:pointer;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+.card h3{
+margin:15px 0 10px;
+color:#5b3ebc;
+}
+
+.card p{
+font-size:14px;
+padding:0 15px 20px;
+color:#555;
+}
+
+/* MAP */
+.map-box{
+max-width:900px;
+margin:auto;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn{
+display:inline-block;
+margin-top:25px;
+padding:12px 25px;
+background:#8e7cff;
+color:white;
+border-radius:25px;
+text-decoration:none;
+}
+
+/* MODAL */
+
+.modal-overlay{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+}
+
+.modal-card{
+background:white;
+padding:25px;
+border-radius:15px;
+width:90%;
+max-width:400px;
+position:relative;
+}
+
+.modal-card h3{
+color:#5b3ebc;
+margin-bottom:10px;
+}
+
+.modal-card p{
+margin:8px 0;
+}
+
+.close-btn{
+position:absolute;
+top:10px;
+right:10px;
+background:#8e7cff;
+border:none;
+color:white;
+padding:5px 10px;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* Currency Converter */
+
+.currency-converter{
+margin-top:12px;
+padding:12px;
+background:#f8f7ff;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+.currency-converter label{
+display:block;
+font-weight:600;
+margin-bottom:6px;
+color:#5b3ebc;
+}
+
+.currency-converter select{
+width:100%;
+padding:8px 10px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:14px;
+outline:none;
+cursor:pointer;
+}
+
+.currency-converter select:hover{
+border-color:#8e7cff;
+}
+
+.converted-price{
+margin-top:10px;
+font-weight:600;
+color:#5b3ebc;
+font-size:16px;
+}
+
+footer{
+background:#8e7cff;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Jeju Island</h1>
+<p>Experience the Natural Beauty & Culture of South Korea</p>
+</header>
+
+<!-- ABOUT -->
+<section>
+
+<h2>About Jeju Island</h2>
+
+<div class="cards">
+
+<div class="card" onclick="openModal('Jeju Island Overview','Jeju Island is South Korea’s largest island known for volcanic landscapes and beaches.','All Day','April–June & Sept–Oct','₹40,000–₹70,000')">
+<img src="https://cdn.pixabay.com/photo/2022/01/11/03/38/jeju-island-6929633_1280.jpg">
+<h3>Jeju Overview</h3>
+<p>Jeju Island is famous for volcanic landscapes, beaches, waterfalls and unique culture.</p>
+</div>
+
+<div class="card" onclick="openModal('Hallasan Mountain','Highest mountain in South Korea with amazing hiking trails.','5:00 AM - 5:00 PM','Spring & Autumn','Free Entry')">
+<img src="https://cdn.pixabay.com/photo/2016/08/15/16/51/hallasan-1595854_1280.jpg">
+<h3>Hallasan Mountain</h3>
+<p>South Korea’s highest volcano with breathtaking hiking trails.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- PLACES -->
+
+<section>
+
+<h2>Famous Places</h2>
+
+<div class="cards">
+
+<div class="card" onclick="openModal('Seongsan Ilchulbong','UNESCO Sunrise Peak with stunning ocean views.','7:00 AM - 7:00 PM','Spring & Summer','5,000 KRW')">
+<img src="https://cdn.pixabay.com/photo/2021/07/17/16/23/seongsan-ilchulbong-peak-6473457_1280.jpg">
+<h3>Seongsan Ilchulbong</h3>
+<p>Also called Sunrise Peak famous for sunrise views.</p>
+</div>
+
+<div class="card" onclick="openModal('Cheonjiyeon Waterfall','Beautiful waterfall surrounded by greenery.','9:00 AM - 10:00 PM','Summer','2,000 KRW')">
+<img src="https://cdn.pixabay.com/photo/2016/08/15/06/05/jeju-island-cheonjiyeon-waterfall-1594590_1280.jpg">
+<h3>Cheonjiyeon Waterfall</h3>
+<p>A beautiful waterfall surrounded by lush greenery.</p>
+</div>
+
+<div class="card" onclick="openModal('Manjanggul Cave','One of the longest lava caves in the world.','9:00 AM - 6:00 PM','All Year','4,000 KRW')">
+<img src="https://cdn.pixabay.com/photo/2015/09/10/14/53/jeju-934530_1280.jpg">
+<h3>Manjanggul Cave</h3>
+<p>One of the world’s longest lava tubes.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOD -->
+
+<section>
+
+<h2>Famous Food</h2>
+
+<div class="cards">
+
+<div class="card" onclick="openModal('Jeju Black Pork','Famous BBQ pork dish unique to Jeju.','10:00 AM - 10:00 PM','All Year','15,000–25,000 KRW')">
+<img src="https://cdn.pixabay.com/photo/2015/07/07/09/26/pork-834131_1280.jpg">
+<h3>Jeju Black Pork</h3>
+<p>Famous BBQ pork unique to Jeju.</p>
+</div>
+
+<div class="card" onclick="openModal('Jeju Tangerines','Sweet citrus fruit grown on the island.','All Day','November – January','5,000 KRW')">
+<img src="https://cdn.pixabay.com/photo/2020/01/26/07/41/tangerine-on-branch-4793982_1280.jpg">
+<h3>Jeju Tangerines</h3>
+<p>Sweet citrus fruit grown on the island.</p>
+</div>
+
+<div class="card" onclick="openModal('Tangerine Ice Cream','Refreshing dessert loved by tourists.','10:00 AM - 9:00 PM','All Year','3,000–5,000 KRW')">
+<img src="https://cdn.pixabay.com/photo/2016/03/23/15/00/ice-cream-1274894_1280.jpg">
+<h3>Tangerine Ice Cream</h3>
+<p>A refreshing local dessert loved by tourists.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- LOCATION MAP -->
+<section>
+
+<h2>Jeju Island Location Map</h2>
+
+<div class="map-box">
+<iframe
+src="https://www.google.com/maps?q=Jeju+Island+South+Korea&output=embed"
+width="100%"
+height="450"
+style="border:0;"
+allowfullscreen=""
+loading="lazy">
+</iframe>
+</div>
+
+<div class="map-btn">
+<a class="btn" target="_blank"
+href="https://www.google.com/maps/dir/?api=1&destination=Jeju+Island+South+Korea">
+Get Directions
+</a>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Jeju Island Travel Guide</p>
+</footer>
+
+<!-- MODAL -->
+
+<div class="modal-overlay" id="modal">
+
+<div class="modal-card">
+
+<button class="close-btn" onclick="closeModal()">Close</button>
+
+<h3 id="modalTitle"></h3>
+<p id="modalDesc"></p>
+
+<p><strong>Opening Hours:</strong> <span id="modalHours"></span></p>
+
+<p><strong>Season:</strong> <span id="modalSeason"></span></p>
+
+<p><strong>Travel Cost (KRW):</strong> ₩<span id="modalCost"></span></p>
+
+<label>Convert Currency</label>
+<select id="currencySelect" onchange="convertCurrency()">
+<option value="KRW">KRW</option>
+<option value="INR">Indian Rupee ₹</option>
+<option value="USD">US Dollar $</option>
+<option value="EUR">Euro €</option>
+<option value="GBP">British Pound £</option>
+</select>
+
+<p><strong>Converted Cost:</strong> <span id="convertedCost">--</span></p>
+
+</div>
+</div>
+
+<script>
+
+function openModal(title,desc,hours,season,cost){
+
+document.getElementById("modalTitle").innerText=title;
+document.getElementById("modalDesc").innerText=desc;
+document.getElementById("modalHours").innerText=hours;
+document.getElementById("modalSeason").innerText=season;
+document.getElementById("modalCost").innerText=cost;
+
+document.getElementById("modal").style.display="flex";
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+</script>
+
+</body>
+</html>

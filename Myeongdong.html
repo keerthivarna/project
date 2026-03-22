@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Myeongdong</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f4f2ff;
+color:#333;
+line-height:1.6;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url("https://cdn.pixabay.com/photo/2014/04/17/05/15/myeongdong-326134_1280.jpg");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+}
+
+.hero h1{
+font-size:55px;
+}
+
+.hero p{
+margin-top:15px;
+font-size:20px;
+}
+
+/* BUTTON */
+
+.btn{
+display:inline-block;
+margin-top:25px;
+padding:12px 30px;
+background:#8e7dff;
+color:white;
+text-decoration:none;
+border-radius:30px;
+font-weight:600;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#6f5eff;
+transform:scale(1.05);
+}
+
+/* SECTIONS */
+
+section{
+padding:70px 10%;
+text-align:center;
+}
+
+section h2{
+font-size:35px;
+margin-bottom:30px;
+color:#6f5eff;
+}
+
+section p{
+max-width:800px;
+margin:auto;
+margin-bottom:30px;
+}
+
+/* CARDS */
+
+.card-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 8px 20px rgba(0,0,0,0.1);
+transition:0.4s;
+cursor:pointer;
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+.map-box{
+max-width:900px;
+margin:auto;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* MODAL */
+
+.modal-overlay{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+z-index:100;
+justify-content:center;
+align-items:center;
+}
+
+.modal-card{
+background:white;
+padding:25px 30px;
+border-radius:15px;
+max-width:400px;
+width:90%;
+box-shadow:0 8px 30px rgba(0,0,0,0.3);
+position:relative;
+}
+
+.modal-card h3{
+color:#6f5eff;
+margin-bottom:10px;
+}
+
+.modal-card p{
+margin:8px 0;
+}
+
+.close-btn{
+position:absolute;
+top:15px;
+right:15px;
+border:none;
+background:#8e7dff;
+color:white;
+padding:6px 12px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.map-section{
+    padding:50px 20px;
+    text-align:center;
+    background:#f4f7fb;
+}
+
+/* CARD STYLE */
+.map-card{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* MAP */
+.map-box iframe{
+    border-radius:10px;
+}
+
+/* BUTTON */
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 25px;
+    background:#2c3e50;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#1a252f;
+} 
+
+footer{
+background:#8e7dff;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+/* Currency Converter */
+
+.currency-converter{
+margin-top:12px;
+padding:12px;
+background:#f8f7ff;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+.currency-converter label{
+display:block;
+font-weight:600;
+margin-bottom:6px;
+color:#5b3ebc;
+}
+
+.currency-converter select{
+width:100%;
+padding:8px 10px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:14px;
+outline:none;
+cursor:pointer;
+}
+
+.currency-converter select:hover{
+border-color:#8e7cff;
+}
+
+.converted-price{
+margin-top:10px;
+font-weight:600;
+color:#5b3ebc;
+font-size:16px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<div class="hero">
+<div>
+<h1>Myeongdong</h1>
+<p>The Heart of Shopping, Food & Fashion in Seoul</p>
+</div>
+</div>
+
+<!-- ABOUT -->
+
+<section>
+
+<h2>About Myeongdong</h2>
+
+<p>
+Myeongdong is a bustling shopping district in Seoul, famous for K-Beauty stores,
+street food, trendy fashion, and lively nightlife.
+Tourists flock here for delicious food, shopping, and cultural experiences.
+</p>
+
+</section>
+
+<!-- FAMOUS -->
+
+<section>
+
+<h2>What is Famous</h2>
+
+<div class="card-container">
+
+<div class="card" onclick="openModal('Street Food','Enjoy tteokbokki, hotteok, egg bread, and other tasty Korean snacks.','11:00 AM - 11:00 PM','All Year','₩5,000 - ₩10,000')">
+<img src="https://cdn.pixabay.com/photo/2021/04/23/08/34/myeongdong-6201073_1280.jpg">
+<h3>Street Food</h3>
+<p>Enjoy tteokbokki, hotteok, egg bread, and other tasty Korean snacks.</p>
+</div>
+
+<div class="card" onclick="openModal('Shopping','Find trendy fashion, shoes, accessories, and popular K-Beauty products.','10:00 AM - 10:00 PM','All Year','Free Entry')">
+<img src="https://cdn.pixabay.com/photo/2014/04/17/05/16/myeongdong-326137_1280.jpg">
+<h3>Shopping</h3>
+<p>Find trendy fashion, shoes, accessories, and popular K-Beauty products.</p>
+</div>
+
+<div class="card" onclick="openModal('Myeongdong Cathedral','A historic church providing a calm cultural escape from the busy streets.','09:00 AM - 6:00 PM','All Year','Free Entry')">
+<img src="https://cdn.pixabay.com/photo/2014/04/17/05/15/myeongdong-326135_1280.jpg">
+<h3>Myeongdong Cathedral</h3>
+<p>A historic church providing a calm cultural escape from the busy streets.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- SHOPPING CULTURE -->
+
+<section>
+
+<h2>Shopping & Culture</h2>
+
+<div class="card-container">
+
+<div class="card" onclick="openModal('K-Beauty Stores','Explore top Korean skincare brands with free samples and special discounts.','10:00 AM - 10:00 PM','All Year','Free Entry')">
+<img src="https://cdn.pixabay.com/photo/2014/04/17/05/16/myeongdong-326136_1280.jpg">
+<h3>K-Beauty Stores</h3>
+<p>Explore top Korean skincare brands with free samples and special discounts.</p>
+</div>
+
+<div class="card" onclick="openModal('Tea Houses','Relax in peaceful traditional tea houses while enjoying Korean desserts.','09:00 AM - 9:00 PM','All Year','₩7,000 - ₩12,000')">
+<img src="https://cdn.pixabay.com/photo/2021/05/09/06/28/korea-6240093_1280.jpg">
+<h3>Tea Houses</h3>
+<p>Relax in peaceful traditional tea houses while enjoying Korean desserts.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- LOCATION MAP -->
+<section>
+
+<h2>Myeongdong Location Map</h2>
+
+<div class="map-card">
+
+    <div class="map-box">
+        <iframe
+        src="https://www.google.com/maps?q=Myeongdong+Seoul+South+Korea&output=embed"
+        width="100%"
+        height="450"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy">
+        </iframe>
+    </div>
+
+    <div class="map-btn">
+    <a class="btn"
+    target="_blank"
+    href="https://www.google.com/maps/dir/?api=1&destination=Myeongdong+Seoul+South+Korea&travelmode=transit">
+    Get Directions
+    </a>
+    </div>
+</div>
+
+</section>
+
+<footer>
+
+<p>© 2026 Seoul Travel Guide</p>
+
+</footer>
+
+<!-- MODAL -->
+
+<div class="modal-overlay" id="modal">
+
+<div class="modal-card">
+
+<button class="close-btn" onclick="closeModal()">Close</button>
+
+<h3 id="modalTitle"></h3>
+
+<p id="modalDesc"></p>
+
+<p><strong>Opening Hours:</strong> <span id="modalHours"></span></p>
+
+<p><strong>Season:</strong> <span id="modalSeason"></span></p>
+
+<p><strong>Travel Cost:</strong> <span id="modalCost"></span></p>
+
+<label>Convert Currency</label>
+<select id="currencySelect" onchange="convertCurrency()">
+<option value="KRW">KRW</option>
+<option value="INR">Indian Rupee ₹</option>
+<option value="USD">US Dollar $</option>
+<option value="EUR">Euro €</option>
+<option value="GBP">British Pound £</option>
+</select>
+
+<p><strong>Converted Cost:</strong> <span id="convertedCost">--</span></p>
+
+
+</div>
+
+</div>
+
+<script>
+
+function openModal(title,desc,hours,season,cost){
+
+document.getElementById("modalTitle").innerText=title;
+document.getElementById("modalDesc").innerText=desc;
+document.getElementById("modalHours").innerText=hours;
+document.getElementById("modalSeason").innerText=season;
+document.getElementById("modalCost").innerText=cost;
+
+document.getElementById("modal").style.display="flex";
+
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+document.getElementById("modal").addEventListener("click",function(e){
+if(e.target===this){
+closeModal();
+}
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bukchon Hanok Village</title>
+
+<link href="-" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#f4f6ff;
+    color:#333;
+    line-height:1.6;
+}
+
+/* HERO SECTION */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+    url("https://cdn.pixabay.com/photo/2021/02/03/07/46/bukchon-hanok-village-5976962_1280.jpg");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:55px;
+}
+
+.hero p{
+    margin-top:15px;
+    font-size:20px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:12px 30px;
+    background:#ffcc70;
+    color:#333;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:white;
+    transform:scale(1.05);
+}
+
+section{
+    padding:70px 10%;
+    text-align:center;
+}
+
+section h2{
+    font-size:35px;
+    margin-bottom:30px;
+    color:#4B0082;
+}
+
+.card-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+    transition:0.4s;
+    cursor:pointer;
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* MODAL STYLE FOR INFO CARD */
+.modal-overlay{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    z-index:100;
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-card{
+    background:white;
+    padding:25px 30px;
+    border-radius:15px;
+    max-width:400px;
+    width:90%;
+    box-shadow:0 8px 30px rgba(0,0,0,0.3);
+    text-align:left;
+    position:relative;
+    animation:fadeIn 0.3s ease-out;
+}
+
+.modal-card h3{
+    margin-bottom:15px;
+    color:#4B0082;
+}
+
+.modal-card p{
+    margin:8px 0;
+    font-size:15px;
+}
+
+.close-btn{
+    position:absolute;
+    top:15px;
+    right:15px;
+    background:#ffcc70;
+    border:none;
+    padding:6px 12px;
+    border-radius:8px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.close-btn:hover{
+    background:#e6b850;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.9);}
+    to{opacity:1; transform:scale(1);}
+}
+
+/* MAP SECTION */
+.map-section{
+    text-align:center;
+    padding:70px 10%;
+}
+
+.map-container{
+    max-width:900px;
+    margin:auto;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    margin-bottom:20px;
+}
+
+footer{
+    background:#4B0082;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:50px;
+}
+
+@media(max-width:768px){
+    .hero h1{
+        font-size:35px;
+    }
+}
+
+section{
+    padding:50px 20px;
+    text-align:center;
+    background:#f4f7fb;
+}
+
+section h2{
+    font-size:28px;
+    margin-bottom:25px;
+}
+
+/* MAP CARD */
+.map-container{
+    max-width:900px;
+    margin:auto;
+    background:#ffffff;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* MAP STYLE */
+.map-container iframe{
+    border-radius:10px;
+}
+
+/* BUTTON STYLE */
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 25px;
+    background:#2c3e50;
+    color:#fff;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#1a252f;
+}
+
+.currency-converter{
+margin-top:12px;
+padding:12px;
+background:#f8f7ff;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+.currency-converter label{
+display:block;
+font-weight:600;
+margin-bottom:6px;
+color:#5b3ebc;
+}
+
+.currency-converter select{
+width:100%;
+padding:8px 10px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:14px;
+outline:none;
+cursor:pointer;
+}
+
+.currency-converter select:hover{
+border-color:#8e7cff;
+}
+
+.converted-price{
+margin-top:10px;
+font-weight:600;
+color:#5b3ebc;
+font-size:16px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <div>
+        <h1>Bukchon Hanok Village</h1>
+        <p>Bukchon Hanok Village is a historic village in Seoul with traditional Korean houses.</p>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>About Bukchon Hanok Village</h2>
+    <p>
+        Bukchon Hanok Village is a traditional Korean village located in the heart of Seoul, between Gyeongbokgung Palace and Changdeokgung Palace. It is famous for its well-preserved hanok houses, which are traditional Korean homes built during the Joseon Dynasty. 
+        The narrow alleys, tiled roofs, and wooden structures give visitors a glimpse into Korea’s rich cultural history.
+    </p>
+    <p>
+        Today, Bukchon is still a residential area, but many hanok houses have been turned into cultural centers, guesthouses, tea houses, and craft shops. Visitors can walk through the quiet streets, enjoy scenic views of the city, and experience traditional Korean culture.
+        It is a popular spot for photography and for those who want to explore Seoul’s historical side.
+    </p>
+</section>
+
+<!-- FAMOUS PLACES -->
+<section>
+    <h2>What are Famous Spots in Bukchon</h2>
+    <div class="card-container">
+        <div class="card" onclick="openModal('Traditional Hanok Streets','Walk through beautifully preserved streets lined with traditional Hanok houses.','09:00 AM - 6:00 PM','All year round','Free')">
+            <img src="https://cdn.pixabay.com/photo/2018/12/31/14/45/bukchon-3905234_1280.jpg">
+            <h3>Traditional Hanok Streets</h3>
+            <p>Walk through beautifully preserved streets lined with traditional Hanok houses.</p>
+        </div>
+        <div class="card" onclick="openModal('Hanbok Experience','Rent traditional Korean dresses and take photos in the historic alleys.','09:00 AM - 8:00 PM','All year round','10,000 - 15,000 KRW')">
+            <img src="https://cdn.pixabay.com/photo/2020/06/11/11/52/korean-folk-village-5286449_1280.jpg">
+            <h3>Hanbok Experience</h3>
+            <p>Rent traditional Korean dresses and take photos in the historic alleys.</p>
+        </div>
+        <div class="card" onclick="openModal('Bukchon Viewpoints','Enjoy panoramic views of Seoul’s cityscape along with traditional rooftops.','08:00 AM - 7:00 PM','Spring & Autumn','Free')">
+            <img src="https://cdn.pixabay.com/photo/2019/11/11/10/55/bukchon-4617979_1280.jpg">
+            <h3>Bukchon Viewpoints</h3>
+            <p>Enjoy panoramic views of Seoul’s cityscape along with traditional rooftops.</p>
+        </div>
+        <div class="card" onclick="openModal('Cultural Workshops','Learn traditional crafts, calligraphy, and Korean cultural arts.','10:00 AM - 6:00 PM','All year round','15,000 - 25,000 KRW')">
+            <img src="https://cdn.pixabay.com/photo/2017/10/11/02/13/hanok-2839691_1280.jpg">
+            <h3>Cultural Workshops</h3>
+            <p>Learn traditional crafts, calligraphy, and Korean cultural arts.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Famous Food Nearby -->
+<section>
+    <h2>Famous Food Nearby</h2>
+    <div class="card-container">
+        <div class="card" onclick="openModal('Hotteok','Sweet Korean pancakes filled with brown sugar and nuts.','All Day','All year round','3,000 - 5,000 KRW')">
+            <img src="https://cdn.pixabay.com/photo/2015/05/09/09/31/eat-759551_1280.jpg">
+            <h3>Hotteok</h3>
+            <p>Sweet Korean pancakes filled with brown sugar and nuts.</p>
+        </div>
+        <div class="card" onclick="openModal('Bibimbap','A delicious mixed rice dish with vegetables, meat, and spicy sauce.','All Day','All year round','8,000 - 12,000 KRW')">
+            <img src="https://cdn.pixabay.com/photo/2020/02/28/12/43/bibimbap-4887417_1280.jpg">
+            <h3>Bibimbap</h3>
+            <p>A delicious mixed rice dish with vegetables, meat, and spicy sauce.</p>
+        </div>
+        <div class="card" onclick="openModal('Traditional Korean Tea','Enjoy herbal teas and desserts in traditional Hanok-style cafes.','10:00 AM - 8:00 PM','All year round','5,000 - 10,000 KRW')">
+            <img src="https://cdn.pixabay.com/photo/2020/02/04/10/34/tea-4817851_1280.jpg">
+            <h3>Traditional Korean Tea</h3>
+            <p>Enjoy herbal teas and desserts in traditional Hanok-style cafes.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Shopping Nearby -->
+<section>
+    <h2>Shopping Nearby</h2>
+    <div class="card-container">
+        <div class="card" onclick="openModal('Insadong Street','Famous for Korean souvenirs, handmade crafts, and art galleries.','10:00 AM - 9:00 PM','All year round','Free')">
+            <img src="https://cdn.pixabay.com/photo/2016/07/12/09/46/autumn-1511737_1280.jpg">
+            <h3>Insadong Street</h3>
+            <p>Famous for Korean souvenirs, handmade crafts, and art galleries.</p>
+        </div>
+        <div class="card" onclick="openModal('Hanbok Rental Shops','Rent traditional Korean clothing and explore Bukchon in style.','09:00 AM - 8:00 PM','All year round','10,000 - 20,000 KRW')">
+            <img src="https://cdn.pixabay.com/photo/2017/10/03/06/19/korean-2811420_1280.jpg">
+            <h3>Hanbok Rental Shops</h3>
+            <p>Rent traditional Korean clothing and explore Bukchon in style.</p>
+        </div>
+        <div class="card" onclick="openModal('Local Markets','Buy Korean snacks, street food, and traditional gifts nearby.','10:00 AM - 10:00 PM','All year round','Varies')">
+            <img src="https://cdn.pixabay.com/photo/2019/11/22/01/34/korea-4643876_1280.jpg">
+            <h3>Local Markets</h3>
+            <p>Buy Korean snacks, street food, and traditional gifts nearby.</p>
+        </div>
+    </div>
+</section>
+
+<!-- LOCATION MAP -->
+<section>
+
+    <h2>Bukchon Hanok Village Location</h2>
+    <div class="map-container">
+        <iframe 
+            src="https://www.google.com/maps?q=Bukchon+Hanok+Village+Seoul&output=embed" 
+            width="100%" 
+            height="450" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy">
+        </iframe>
+    </div>
+
+    <div class="map-btn">
+    <a class="btn" target="_blank"href="https://www.google.com/maps/dir/?api=1&destination=Bukchon+Hanok+Village+Seoul">
+    Get Directions
+   </a>
+   </div>
+</section>
+
+<footer>
+    <p>© 2026 Korea Travel Guide</p>
+</footer>
+
+<!-- MODAL OVERLAY -->
+<div class="modal-overlay" id="modal">
+    <div class="modal-card">
+        <button class="close-btn" onclick="closeModal()">Close</button>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <p><strong>Opening Hours:</strong> <span id="modalHours"></span></p>
+
+        <p><strong>Season:</strong> <span id="modalSeason"></span></p>
+
+        <p><strong>Travel Cost:</strong> <span id="modalCost"></span></p>
+
+        <label>Convert Currency</label>
+        <select id="currencySelect" onchange="convertCurrency()">
+        <option value="KRW">KRW</option>
+        <option value="INR">Indian Rupee ₹</option>
+        <option value="USD">US Dollar $</option>
+        <option value="EUR">Euro €</option>
+        <option value="GBP">British Pound £</option>
+        </select>
+    </div>
+</div>
+
+<script>
+function openModal(title, desc, hours, season, cost){
+    document.getElementById('modalTitle').innerText = title;
+    document.getElementById('modalDesc').innerText = desc;
+    document.getElementById('modalHours').innerText = hours;
+    document.getElementById('modalSeason').innerText = season;
+    document.getElementById('modalCost').innerText = cost;
+    document.getElementById('modal').style.display = 'flex';
+}
+
+function closeModal(){
+    document.getElementById('modal').style.display = 'none';
+}
+
+// Click outside modal to close
+document.getElementById('modal').addEventListener('click', function(e){
+    if(e.target === this){
+        closeModal();
+    }
+});
+</script>
+
+</body>
+</html> 

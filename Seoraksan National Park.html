@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Seoraksan National Park</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins', sans-serif;
+}
+
+body{
+background:#f3f0ff;
+color:#333;
+}
+
+/* HERO */
+.hero{
+height:80vh;
+background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+url("https://cdn.pixabay.com/photo/2021/05/19/10/32/seoraksan-6265555_1280.jpg");
+background-size:cover;
+background-position:center;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+}
+
+.hero h1{
+font-size:60px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:20px;
+}
+
+/* SECTION */
+section{
+padding:60px 10%;
+}
+
+section h2{
+text-align:center;
+font-size:32px;
+margin-bottom:40px;
+color:#6b46c1;
+}
+
+/* CARDS */
+.card-container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:30px;
+}
+
+.card{
+background:white;
+width:300px;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+transition:0.3s;
+cursor:pointer;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+
+.card h3{
+padding:15px;
+color:#6b46c1;
+}
+
+.card p{
+padding:0 15px 20px;
+font-size:14px;
+}
+
+/* MAP */
+.map-container{
+max-width:900px;
+margin:auto;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+.map-section{
+text-align:center;
+}
+
+.btn{
+display:inline-block;
+margin-top:25px;
+padding:12px 25px;
+background:#6b46c1;
+color:white;
+text-decoration:none;
+border-radius:25px;
+}
+
+footer{
+background:#6b46c1;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+/* MODAL */
+.modal-overlay{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+justify-content:center;
+align-items:center;
+}
+
+.modal-card{
+background:white;
+padding:25px;
+border-radius:15px;
+max-width:400px;
+width:90%;
+box-shadow:0 8px 30px rgba(0,0,0,0.3);
+position:relative;
+}
+
+.modal-card h3{
+color:#6b46c1;
+margin-bottom:10px;
+}
+
+.modal-card p{
+margin:8px 0;
+}
+
+.close-btn{
+position:absolute;
+top:10px;
+right:10px;
+background:#6b46c1;
+color:white;
+border:none;
+padding:6px 10px;
+border-radius:6px;
+cursor:pointer;
+}
+section{
+    padding:50px 20px;
+    text-align:center;
+    background:#f4f7fb;
+}
+
+section h2{
+    font-size:28px;
+    margin-bottom:25px;
+}
+
+/* CARD STYLE */
+.map-container{
+    max-width:900px;
+    margin:auto;
+    background:#ffffff;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* MAP STYLE */
+.map-container iframe{
+    border-radius:10px;
+}
+
+/* BUTTON */
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 25px;
+    background:#2c3e50;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#1a252f;
+}
+/* Currency Converter */
+
+.currency-converter{
+margin-top:12px;
+padding:12px;
+background:#f8f7ff;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+.currency-converter label{
+display:block;
+font-weight:600;
+margin-bottom:6px;
+color:#5b3ebc;
+}
+
+.currency-converter select{
+width:100%;
+padding:8px 10px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:14px;
+outline:none;
+cursor:pointer;
+}
+
+.currency-converter select:hover{
+border-color:#8e7cff;
+}
+
+.converted-price{
+margin-top:10px;
+font-weight:600;
+color:#5b3ebc;
+font-size:16px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+<h1>Seoraksan National Park</h1>
+<p>Experience the Majestic Mountains and Autumn Colors of Korea</p>
+</div>
+
+<!-- ABOUT -->
+<section>
+<h2>About Seoraksan</h2>
+<p style="text-align:center;max-width:800px;margin:auto;">
+Seoraksan National Park is one of South Korea’s most stunning mountain parks.
+Famous for its rocky peaks, waterfalls, ancient temples, and vibrant autumn foliage,
+it attracts hikers, photographers, and nature lovers from all over the world.
+</p>
+</section>
+
+<!-- FAMOUS PLACES -->
+<section>
+<h2>Famous Spots</h2>
+
+<div class="card-container">
+
+<div class="card" onclick="openModal('Ulsanbawi Rock','Climb 800+ steps to reach the top and enjoy breathtaking panoramic views.','6:00 AM - 6:00 PM','Best in Autumn','Free')">
+<img src="https://cdn.pixabay.com/photo/2022/07/08/04/20/ulsanbawi-7308440_1280.jpg">
+<h3>Ulsanbawi Rock</h3>
+<p>Climb 800+ steps to reach the top and enjoy breathtaking panoramic views.</p>
+</div>
+
+<div class="card" onclick="openModal('Sinheungsa Temple','Historic Buddhist temple with a giant bronze Buddha statue.','7:00 AM - 6:00 PM','All Year','3,000 KRW')">
+<img src="https://cdn.pixabay.com/photo/2019/11/05/03/13/mt-seoraksan-4602613_1280.jpg">
+<h3>Sinheungsa Temple</h3>
+<p>Historic Buddhist temple with a giant bronze Buddha statue and tranquil surroundings.</p>
+</div>
+
+<div class="card" onclick="openModal('Seoraksan Cable Car','Enjoy stunning mountain views without hiking.','9:00 AM - 5:00 PM','All Year','15,000 KRW')">
+<img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Seoraksan_Cable_Car_02.jpg">
+<h3>Seoraksan Cable Car</h3>
+<p>Enjoy stunning mountain and sea views without hiking to the top.</p>
+</div>
+
+</div>
+</section>
+
+<!-- FOOD -->
+<section>
+<h2>Food & Cuisine</h2>
+
+<div class="card-container">
+
+<div class="card" onclick="openModal('Dakgalbi','Spicy stir fried chicken with vegetables.','10:00 AM - 10:00 PM','All Year','9,000 KRW')">
+<img src="https://cdn.pixabay.com/photo/2018/03/29/08/00/food-3271598_1280.jpg">
+<h3>Dakgalbi</h3>
+<p>Spicy stir-fried chicken with vegetables, a must-try local dish.</p>
+</div>
+
+<div class="card" onclick="openModal('Fresh Seafood','Crab, squid and fish caught from East Sea.','9:00 AM - 9:00 PM','All Year','Varies')">
+<img src="https://cdn.pixabay.com/photo/2023/01/20/12/21/korean-food-7731577_1280.jpg">
+<h3>Fresh Seafood</h3>
+<p>Enjoy crab, squid, and fish dishes freshly caught from the East Sea.</p>
+</div>
+
+</div>
+</section>
+
+<!-- SHOPPING -->
+<section>
+<h2>Shopping & Culture</h2>
+
+<div class="card-container">
+
+<div class="card" onclick="openModal('Sokcho Market','Popular market for souvenirs and local snacks.','9:00 AM - 8:00 PM','All Year','Varies')">
+<img src="https://cdn.pixabay.com/photo/2014/08/26/15/22/fish-market-428058_1280.jpg">
+<h3>Sokcho Market</h3>
+<p>Buy dried squid, snacks and handmade crafts.</p>
+</div>
+
+<div class="card" onclick="openModal('Tea Houses','Relax in traditional Korean tea houses.','10:00 AM - 7:00 PM','All Year','6,000 KRW')">
+<img src="https://cdn.pixabay.com/photo/2017/09/04/19/07/tea-2715039_1280.jpg">
+<h3>Tea Houses</h3>
+<p>Relax in traditional tea houses and enjoy Korean desserts.</p>
+</div>
+
+</div>
+</section>
+
+<!-- LOCATION MAP -->
+<section>
+<h2>Seoraksan National Park Location Map</h2>
+
+<div class="map-container">
+<iframe
+src="https://www.google.com/maps?q=Seoraksan+National+Park+South+Korea&output=embed"
+width="100%"
+height="450"
+style="border:0;"
+loading="lazy">
+</iframe>
+</div>
+
+<div class="map-btn">
+<a class="btn" target="_blank"
+href="https://www.google.com/maps/dir/?api=1&destination=Seoraksan+National+Park+South+Korea">
+Get Directions
+</a>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Korea Travel Guide</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+<div class="modal-card">
+
+<button class="close-btn" onclick="closeModal()">X</button>
+
+<h3 id="modalTitle"></h3>
+<p id="modalDesc"></p>
+
+<p><b>Opening Hours:</b> <span id="modalHours"></span></p>
+
+<p><b>Season:</b> <span id="modalSeason"></span></p>
+
+<p><b>Travel Cost:</b> <span id="modalCost"></span></p>
+<label>Convert Currency</label>
+<select id="currencySelect" onchange="convertCurrency()">
+<option value="KRW">KRW</option>
+<option value="INR">Indian Rupee ₹</option>
+<option value="USD">US Dollar $</option>
+<option value="EUR">Euro €</option>
+<option value="GBP">British Pound £</option>
+</select>
+
+<p><strong>Converted Cost:</strong> <span id="convertedCost">--</span></p>
+
+</div>
+</div>
+
+<script>
+
+function openModal(title,desc,hours,season,cost){
+
+document.getElementById("modalTitle").innerText=title;
+document.getElementById("modalDesc").innerText=desc;
+document.getElementById("modalHours").innerText=hours;
+document.getElementById("modalSeason").innerText=season;
+document.getElementById("modalCost").innerText=cost;
+
+document.getElementById("modal").style.display="flex";
+
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+</script>
+
+</body>
+</html>

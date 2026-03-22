@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COEX Aquarium</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#f4f6ff;
+    color:#333;
+    line-height:1.6;
+}
+
+/* HERO SECTION */
+.hero{
+    height:100vh;
+    background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+    url("https://cdn.pixabay.com/photo/2017/06/16/05/19/churaumi-aquarium-2407812_1280.jpg");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:55px;
+}
+
+.hero p{
+    margin-top:15px;
+    font-size:20px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:12px 30px;
+    background:#ffcc70;
+    color:#333;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:white;
+    transform:scale(1.05);
+}
+
+section{
+    padding:70px 10%;
+    text-align:center;
+}
+
+section h2{
+    font-size:35px;
+    margin-bottom:30px;
+    color:#4B0082;
+}
+
+.card-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+    transition:0.4s;
+    cursor:pointer;
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* MODAL STYLE */
+.modal-overlay{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    z-index:100;
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-card{
+    background:white;
+    padding:25px 30px;
+    border-radius:15px;
+    max-width:400px;
+    width:90%;
+    box-shadow:0 8px 30px rgba(0,0,0,0.3);
+    text-align:left;
+    position:relative;
+    animation:fadeIn 0.3s ease-out;
+}
+
+.modal-card h3{
+    margin-bottom:15px;
+    color:#4B0082;
+}
+
+.modal-card p{
+    margin:8px 0;
+    font-size:15px;
+}
+
+.close-btn{
+    position:absolute;
+    top:15px;
+    right:15px;
+    background:#ffcc70;
+    border:none;
+    padding:6px 12px;
+    border-radius:8px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.close-btn:hover{
+    background:#e6b850;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.9);}
+    to{opacity:1; transform:scale(1);}
+}
+
+/* MAP SECTION */
+.map-container{
+    max-width:900px;
+    margin:auto;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+.map-section{
+    text-align:center;
+    padding:70px 10%;
+}
+
+.map-section{
+    padding:50px 20px;
+    text-align:center;
+    background:#f4f7fb;
+    font-family:'Poppins',sans-serif;
+}
+
+.map-section h2{
+    margin-bottom:30px;
+    font-size:28px;
+}
+
+/* CARD STYLE */
+.map-card{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+    overflow:hidden;
+    padding:20px;
+}
+
+/* MAP */
+.map-container iframe{
+    border-radius:10px;
+}
+
+/* BUTTON AREA */
+.map-btn{
+    margin-top:20px;
+}
+
+/* BUTTON */
+.btn{
+    display:inline-block;
+    padding:12px 25px;
+    background:#2c3e50;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#1a252f;
+}
+
+footer{
+    background:#4B0082;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:50px;
+}
+
+@media(max-width:768px){
+    .hero h1{
+        font-size:35px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <div>
+        <h1>COEX Aquarium</h1>
+        <p>Discover the Marine Life Wonders of Seoul's Largest Aquarium.</p>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>About COEX Aquarium</h2>
+    <p>
+        COEX Aquarium is one of the largest indoor aquariums in South Korea, located inside Starfield COEX Mall in the Gangnam area of Seoul. 
+        It features more than 40,000 marine animals from hundreds of species, including sharks, rays, sea turtles, penguins, seals, jellyfish, and colorful tropical fish. 
+        The aquarium is divided into themed zones that represent different aquatic environments, from Korean rivers to the deep ocean.
+    </p>
+</section>
+
+<!-- FAMOUS PLACES -->
+<section>
+    <h2>What are Famous</h2>
+    <div class="card-container">
+        <div class="card" onclick="openModal('Underwater Shark Tunnel','Walk through a tunnel surrounded by sharks, rays, and tropical fish.','10:00 AM - 8:00 PM','All year round','15,000 KRW')">
+            <img src="https://cdn.pixabay.com/photo/2014/10/04/12/44/shark-473014_1280.jpg">
+            <h3>Underwater Shark Tunnel</h3>
+            <p>Walk through a tunnel surrounded by sharks, rays, and tropical fish.</p>
+        </div>
+        <div class="card" onclick="openModal('Penguin Zone','See playful penguins in their habitat, perfect for family photos.','10:00 AM - 7:00 PM','All year round','12,000 KRW')">
+            <img src="https://cdn.pixabay.com/photo/2025/10/17/07/18/penguin-9899367_1280.jpg">
+            <h3>Penguin Zone</h3>
+            <p>See playful penguins in their habitat, perfect for family photos.</p>
+        </div>
+        <div class="card" onclick="openModal('Jellyfish Displays','Beautiful, glowing jellyfish exhibits in a serene environment.','10:00 AM - 8:00 PM','All year round','10,000 KRW')">
+            <img src="https://cdn.pixabay.com/photo/2020/03/20/05/28/jellyfish-4949521_1280.jpg">
+            <h3>Jellyfish Displays</h3>
+            <p>Beautiful, glowing jellyfish exhibits in a serene environment.</p>
+        </div>
+        <div class="card" onclick="openModal('Amazon Rainforest Zone','Experience exotic freshwater species including piranhas and rare Amazon fish.','10:00 AM - 8:00 PM','All year round','15,000 KRW')">
+            <img src="https://cdn.pixabay.com/photo/2015/09/26/21/33/suspension-bridge-959853_1280.jpg">
+            <h3>Amazon Rainforest Zone</h3>
+            <p>Experience exotic freshwater species including piranhas and rare Amazon fish.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Shopping & Food -->
+<section>
+    <h2>Shopping & Food</h2>
+    <div class="card-container">
+        <div class="card" onclick="openModal('Starfield Library','Explore a stunning library inside the mall with towering bookshelves.','10:00 AM - 9:00 PM','All year round','Free Entry')">
+            <img src="https://cdn.pixabay.com/photo/2022/02/06/06/17/starfield-coex-mall-6996311_1280.jpg">
+            <h3>Starfield Library</h3>
+            <p>Explore a stunning library inside the mall with towering bookshelves.</p>
+        </div>
+        <div class="card" onclick="openModal('Food & Cafes','Enjoy Korean, international cuisine, cafes, and desserts inside the mall.','10:00 AM - 9:00 PM','All year round','Varies')">
+            <img src="https://cdn.pixabay.com/photo/2015/04/08/13/13/food-712665_1280.jpg">
+            <h3>Food & Cafes</h3>
+            <p>Enjoy Korean, international cuisine, cafes, and desserts inside the mall.</p>
+        </div>
+        <div class="card" onclick="openModal('COEX Mall Shopping','Shop international brands, K-fashion stores, beauty shops, and souvenirs.','10:00 AM - 10:00 PM','All year round','Varies')">
+            <img src="https://cdn.pixabay.com/photo/2015/01/07/10/57/mall-591337_1280.jpg">
+            <h3>COEX Mall Shopping</h3>
+            <p>Shop international brands, K-fashion stores, beauty shops, and souvenirs.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Nearby Attractions -->
+<section>
+    <h2>Nearby Attractions</h2>
+    <div class="card-container">
+        <div class="card" onclick="openModal('Bongeunsa Temple','A peaceful Buddhist temple located just across the street from COEX Mall.','09:00 AM - 6:00 PM','All year round','Free Entry')">
+            <img src="https://cdn.pixabay.com/photo/2022/09/05/10/36/bongeunsa-7433845_1280.jpg">
+            <h3>Bongeunsa Temple</h3>
+            <p>A peaceful Buddhist temple located just across the street from COEX Mall.</p>
+        </div>
+        <div class="card" onclick="openModal('Lotte World Tower','Visit one of the tallest buildings in the world with an observation deck.','10:00 AM - 10:00 PM','All year round','25,000 KRW')">
+            <img src="https://cdn.pixabay.com/photo/2016/11/02/14/32/lotte-world-tower-1791802_1280.jpg">
+            <h3>Lotte World Tower</h3>
+            <p>Visit one of the tallest buildings in the world with an observation deck.</p>
+        </div>
+        <div class="card" onclick="openModal('Jamsil Sports Complex','A major sports venue hosting concerts, events, and baseball games.','All Day','All year round','Varies')">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Seoul_Sports_Complex.jpg">
+            <h3>Jamsil Sports Complex</h3>
+            <p>A major sports venue hosting concerts, events, and baseball games.</p>
+        </div>
+    </div>
+</section>
+
+<!-- LOCATION MAP -->
+<section>
+
+<h2>COEX Aquarium Location Map</h2>
+
+<div class="map-card">
+
+    <div class="map-container">
+        <iframe 
+        src="https://www.google.com/maps?q=COEX+Aquarium+Seoul+South+Korea&output=embed" 
+        width="100%" 
+        height="450" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy">
+        </iframe>
+    </div>
+
+    <div class="map-btn">
+        <a class="btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=COEX+Aquarium+Seoul+South+Korea">
+        Get Directions
+        </a>
+    </div>
+
+</div>
+
+</section>
+
+<footer>
+    <p>© 2026 Korea Travel Guide</p>
+</footer>
+
+<!-- MODAL OVERLAY -->
+<div class="modal-overlay" id="modal">
+    <div class="modal-card">
+        <button class="close-btn" onclick="closeModal()">Close</button>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <p><strong>Opening Hours:</strong> <span id="modalHours"></span></p>
+
+        <p><strong>Season:</strong> <span id="modalSeason"></span></p>
+        
+        <p><strong>Travel Cost:</strong> <span id="modalCost"></span></p>
+
+        <label>Convert Currency</label>
+       <select id="currencySelect" onchange="convertCurrency()">
+       <option value="KRW">KRW</option>
+       <option value="INR">Indian Rupee ₹</option>
+       <option value="USD">US Dollar $</option>
+       <option value="EUR">Euro €</option>
+       <option value="GBP">British Pound £</option>
+       </select>
+    </div>
+</div>
+
+<script>
+function openModal(title, desc, hours, season, cost){
+    document.getElementById('modalTitle').innerText = title;
+    document.getElementById('modalDesc').innerText = desc;
+    document.getElementById('modalHours').innerText = hours;
+    document.getElementById('modalSeason').innerText = season;
+    document.getElementById('modalCost').innerText = cost;
+    document.getElementById('modal').style.display = 'flex';
+}
+
+function closeModal(){
+    document.getElementById('modal').style.display = 'none';
+}
+
+// Click outside modal to close
+document.getElementById('modal').addEventListener('click', function(e){
+    if(e.target === this){
+        closeModal();
+    }
+});
+</script>
+
+</body>
+</html>

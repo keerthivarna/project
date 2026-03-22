@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gyeongbokgung Palace</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins', sans-serif;
+}
+
+body{
+background:#f4f6ff;
+color:#333;
+line-height:1.6;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url("https://cdn.pixabay.com/photo/2022/10/08/14/03/gyeongbokgung-palace-7507027_1280.jpg");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+}
+
+.hero h1{
+font-size:55px;
+}
+
+.hero p{
+margin-top:15px;
+font-size:20px;
+}
+
+.btn{
+display:inline-block;
+margin-top:25px;
+padding:12px 30px;
+background:#ffcc70;
+color:#333;
+text-decoration:none;
+border-radius:30px;
+font-weight:600;
+transition:0.3s;
+}
+
+.btn:hover{
+background:white;
+transform:scale(1.05);
+}
+
+section{
+padding:70px 10%;
+text-align:center;
+}
+
+section h2{
+font-size:35px;
+margin-bottom:30px;
+color:#4B0082;
+}
+
+.card-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 8px 20px rgba(0,0,0,0.1);
+transition:0.4s;
+cursor:pointer;
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+.map-container{
+max-width:900px;
+margin:auto;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* MODAL STYLE */
+.modal-overlay{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    z-index:100;
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-card{
+    background:white;
+    padding:25px 30px;
+    border-radius:15px;
+    max-width:400px;
+    width:90%;
+    box-shadow:0 8px 30px rgba(0,0,0,0.3);
+    text-align:left;
+    position:relative;
+    animation:fadeIn 0.3s ease-out;
+}
+
+.modal-card h3{
+    margin-bottom:15px;
+    color:#4B0082;
+}
+
+.modal-card p{
+    margin:8px 0;
+    font-size:15px;
+}
+
+.close-btn{
+    position:absolute;
+    top:15px;
+    right:15px;
+    background:#ffcc70;
+    border:none;
+    padding:6px 12px;
+    border-radius:8px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.close-btn:hover{
+    background:#e6b850;
+}
+
+.map-section{
+    padding:50px 20px;
+    text-align:center;
+    background:#f4f7fb;
+}
+
+/* CARD DESIGN */
+.map-card{
+    max-width:900px;
+    margin:auto;
+    background:#fff;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* MAP STYLE */
+.map-container iframe{
+    border-radius:10px;
+}
+
+/* BUTTON */
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 25px;
+    background:#2c3e50;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#1a252f;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.9);}
+    to{opacity:1; transform:scale(1);}
+}
+
+footer{
+background:#4B0082;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:50px;
+}
+
+@media(max-width:768px){
+.hero h1{
+font-size:35px;
+}
+}
+
+.currency-box{
+margin-top:15px;
+padding:12px;
+background:#f7f8ff;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+.currency-box label{
+font-weight:600;
+display:block;
+margin-bottom:6px;
+}
+
+.currency-box select{
+width:100%;
+padding:8px 10px;
+border-radius:6px;
+border:1px solid #ccc;
+outline:none;
+font-family:'Poppins',sans-serif;
+cursor:pointer;
+}
+
+.currency-box select:hover{
+border-color:#4B0082;
+}
+
+.converted-cost{
+margin-top:10px;
+font-weight:600;
+color:#4B0082;
+font-size:16px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+<div>
+<h1>Gyeongbokgung Palace</h1>
+<p>The Grand Royal Palace of South Korea</p>
+</div>
+</div>
+
+<!-- ABOUT -->
+<section>
+<h2>About Gyeongbokgung Palace</h2>
+<p>
+Built in 1395 during the Joseon Dynasty, Gyeongbokgung Palace is the largest
+and most magnificent royal palace in Seoul, South Korea.
+It served as the main residence of the kings of the Joseon Dynasty.
+The palace was destroyed during the Japanese invasions but later restored beautifully.
+</p>
+<p>
+The palace complex includes grand halls, peaceful gardens, royal courtyards,
+museums, and historical structures that showcase traditional Korean architecture.
+It is one of the most visited tourist attractions in Korea.
+</p>
+</section>
+
+<!-- ATTRACTIONS -->
+<section>
+<h2>Famous Attractions Inside</h2>
+<div class="card-container">
+
+<div class="card" onclick="openModal('Royal Guard Changing Ceremony','A colorful traditional ceremony held at Gwanghwamun Gate.','10:00 AM - 5:00 PM','All year round','3,000 KRW')">
+<img src="https://cdn.pixabay.com/photo/2013/11/27/04/21/royal-guard-changing-ceremony-219125_1280.jpg">
+<h3>Royal Guard Changing Ceremony</h3>
+<p>A colorful traditional ceremony held at Gwanghwamun Gate.</p>
+</div>
+
+<div class="card" onclick="openModal('Hyangwonjeong Pavilion','A beautiful pavilion located in the middle of a scenic pond.','09:00 AM - 6:00 PM','All year round','Free Entry')">
+<img src="https://cdn.pixabay.com/photo/2022/10/01/01/54/hyangwonjeong-pavilion-7490480_1280.jpg">
+<h3>Hyangwonjeong Pavilion</h3>
+<p>A beautiful pavilion located in the middle of a scenic pond.</p>
+</div>
+
+<div class="card" onclick="openModal('Geunjeongjeon Hall','The main throne hall where royal ceremonies were conducted.','09:00 AM - 6:00 PM','All year round','3,000 KRW')">
+<img src="https://cdn.pixabay.com/photo/2022/08/22/06/45/gyeongbokgung-7402949_1280.jpg">
+<h3>Geunjeongjeon Hall</h3>
+<p>The main throne hall where royal ceremonies were conducted.</p>
+</div>
+
+<div class="card" onclick="openModal('Gyeonghoeru Pavilion','A grand pavilion built over a lake used for royal banquets.','09:00 AM - 6:00 PM','All year round','Free Entry')">
+<img src="https://cdn.pixabay.com/photo/2017/11/08/08/07/gyeongbok-palace-2929520_1280.jpg">
+<h3>Gyeonghoeru Pavilion</h3>
+<p>A grand pavilion built over a lake used for royal banquets.</p>
+</div>
+
+</div>
+</section>
+
+<!-- FOOD -->
+<section>
+<h2>Famous Food Nearby</h2>
+<div class="card-container">
+
+<div class="card" onclick="openModal('Tteokbokki','Spicy rice cakes, one of Korea’s most popular street foods.','10:00 AM - 10:00 PM','All year round','5,000 KRW')">
+<img src="https://cdn.pixabay.com/photo/2021/07/22/20/06/tteokbokki-6485983_1280.jpg">
+<h3>Tteokbokki</h3>
+<p>Spicy rice cakes, one of Korea’s most popular street foods.</p>
+</div>
+
+<div class="card" onclick="openModal('Bibimbap','A delicious mixed rice dish with vegetables and spicy sauce.','10:00 AM - 9:00 PM','All year round','8,000 KRW')">
+<img src="https://cdn.pixabay.com/photo/2020/02/28/12/43/bibimbap-4887417_1280.jpg">
+<h3>Bibimbap</h3>
+<p>A delicious mixed rice dish with vegetables and spicy sauce.</p>
+</div>
+
+<div class="card" onclick="openModal('Traditional Korean Tea','Enjoy herbal tea and desserts in traditional Hanok-style cafes.','09:00 AM - 8:00 PM','All year round','7,000 KRW')">
+<img src="https://cdn.pixabay.com/photo/2024/12/26/08/41/traditional-korean-teacup-9291640_1280.jpg">
+<h3>Traditional Korean Tea</h3>
+<p>Enjoy herbal tea and desserts in traditional Hanok-style cafes.</p>
+</div>
+
+</div>
+</section>
+
+<!-- SHOPPING -->
+<section>
+<h2>Shopping Nearby</h2>
+<div class="card-container">
+
+<div class="card" onclick="openModal('Insadong Street','Famous for Korean souvenirs, handmade crafts, and art galleries.','10:00 AM - 9:00 PM','All year round','Varies')">
+<img src="https://cdn.pixabay.com/photo/2014/05/02/18/07/seoul-336169_1280.jpg">
+<h3>Insadong Street</h3>
+<p>Famous for Korean souvenirs, handmade crafts, and art galleries.</p>
+</div>
+
+<div class="card" onclick="openModal('Hanbok Rental Shops','Rent traditional Korean clothing and explore the palace in style.','10:00 AM - 8:00 PM','All year round','20,000 KRW/day')">
+<img src="https://cdn.pixabay.com/photo/2019/11/29/03/52/hanbok-4660511_1280.jpg">
+<h3>Hanbok Rental Shops</h3>
+<p>Rent traditional Korean clothing and explore the palace in style.</p>
+</div>
+
+<div class="card" onclick="openModal('Local Markets','Buy Korean snacks, street food, and traditional gifts.','09:00 AM - 8:00 PM','All year round','Varies')">
+<img src="https://cdn.pixabay.com/photo/2019/12/17/08/26/korea-4701091_1280.jpg">
+<h3>Local Markets</h3>
+<p>Buy Korean snacks, street food, and traditional gifts.</p>
+</div>
+
+</div>
+</section>
+
+<!-- LOCATION MAP -->
+<section>
+
+<h2>Location Map</h2>
+
+<div class="map-card">
+
+    <div class="map-container">
+        <iframe
+        src="https://www.google.com/maps?q=Gyeongbokgung+Palace+South+Korea&output=embed"
+        width="100%"
+        height="450"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy">
+        </iframe>
+    </div>
+    
+    <div class="map-btn">
+   <a href="https://www.google.com/maps/dir/?api=1&destination=Gyeongbokgung+Palace+Seoul"
+    target="_blank"
+    class="btn">
+    Get Directions
+    </a>
+    </div>
+    
+</div>
+
+</section>
+
+
+
+<!-- FOOTER -->
+<footer>
+<p>© 2026 Travel Korea | Gyeongbokgung Palace Guide</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+    <div class="modal-card">
+        <button class="close-btn" onclick="closeModal()">Close</button>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <p><strong>Opening Hours:</strong> <span id="modalHours"></span></p>
+
+        <p><strong>Season:</strong> <span id="modalSeason"></span></p>
+
+        <p><strong>Cost (KRW):</strong> ₩<span id="modalCost"></span></p>
+
+        <p><strong>Convert Currency:</strong></p>
+
+    <select id="currencySelect" onchange="convertCurrency()">
+       <option value="KRW">KRW</option>
+       <option value="INR">Indian Rupee ₹</option>
+       <option value="USD">US Dollar $</option>
+       <option value="EUR">Euro €</option>
+       <option value="GBP">British Pound £</option>
+    </select>
+
+       <p><strong>Converted Cost:</strong> <span id="convertedCost">--</span></p>
+
+</div>
+
+</div>
+
+<script>
+function openModal(title, desc, hours, season, cost){
+    document.getElementById('modalTitle').innerText = title;
+    document.getElementById('modalDesc').innerText = desc;
+    document.getElementById('modalHours').innerText = hours;
+    document.getElementById('modalSeason').innerText = season;
+    document.getElementById('modalCost').innerText = cost;
+    document.getElementById('modal').style.display = 'flex';
+}
+
+function closeModal(){
+    document.getElementById('modal').style.display = 'none';
+}
+
+// Click outside modal to close
+document.getElementById('modal').addEventListener('click', function(e){
+    if(e.target === this){
+        closeModal();
+    }
+});
+</script>
+
+</body>
+</html>
